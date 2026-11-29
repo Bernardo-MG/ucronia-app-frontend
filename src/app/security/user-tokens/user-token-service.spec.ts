@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { SecurityClient } from '@bernardo-mg/security';
-import { MessageService } from 'primeng/api';
+import { MessageService } from '@openng/optimus-ui/api';
 import { of } from 'rxjs';
 import { UserTokenService } from './user-token-service';
 
@@ -9,8 +9,8 @@ describe('UserTokenService', () => {
 
   const securityClientMock = {
     userToken: {
-      patch: jasmine.createSpy().and.returnValue(of({})),
-      page: jasmine.createSpy().and.returnValue(of({
+      patch: vi.fn().mockReturnValue(of({})),
+      page: vi.fn().mockReturnValue(of({
         content: [],
         page: 0,
         size: 10,

@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MemberSearchOption } from '@app/shared/member/member-search/member-search';
 import { MemberStatusSelector } from '@app/shared/member/member-status-selector/member-status-selector';
@@ -12,12 +12,12 @@ import { FailureResponse, FailureStore, SearchRequest } from '@bernardo-mg/reque
 import { UcroniaPermissions } from '@ucronia/auth';
 import { Fee, FeeSummary, MemberStatus } from '@ucronia/domain';
 import { NormalizedInterval, startOfMonth, subMonths } from 'date-fns';
-import { ConfirmationService, MenuItem } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { DrawerModule } from 'primeng/drawer';
-import { MenuModule } from 'primeng/menu';
-import { SkeletonModule } from 'primeng/skeleton';
+import { ConfirmationService, MenuItem } from '@openng/optimus-ui/api';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { CardModule } from '@openng/optimus-ui/card';
+import { DrawerModule } from '@openng/optimus-ui/drawer';
+import { MenuModule } from '@openng/optimus-ui/menu';
+import { SkeletonModule } from '@openng/optimus-ui/skeleton';
 import { finalize, Observable, Subscription } from 'rxjs';
 import { MemberFees } from '../domain/member-fees';
 import { FeeCalendarService } from '../fee-calendar-service';
@@ -32,6 +32,7 @@ import { FeeSummaryService } from '../fee-summary-service';
 @Component({
   selector: 'assoc-fee-view',
   imports: [DrawerHeader, DrawerFormActions, DrawerActions, DrawerModule, ButtonModule, CardModule, MenuModule, SkeletonModule, FeeCalendar, FeeEditionForm, FeeInfo, MemberStatusSelector, FeePaymentsForm, FeeCreationForm, DatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './fee-view.html'
 })
 export class FeeView implements OnInit {

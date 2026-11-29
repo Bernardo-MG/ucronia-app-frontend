@@ -1,11 +1,11 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AccountChangePasswordForm } from '@app/account/account-change-password-form/account-change-password-form';
 import { AccountService } from '@app/account/account-service';
 import { FailureResponse, FailureStore } from '@bernardo-mg/request';
 import { Account, PasswordChange } from '@bernardo-mg/security';
 import { Profile } from '@ucronia/domain';
-import { RippleModule } from 'primeng/ripple';
+import { RippleModule } from '@openng/optimus-ui/ripple';
 import { finalize, switchMap, tap } from 'rxjs';
 import { AccountInfo } from '../account-info/account-info';
 import { AccountProfileInfo } from '../account-profile-info/account-profile-info';
@@ -19,6 +19,7 @@ export enum AccountSection {
 @Component({
   imports: [AccountChangePasswordForm, AccountInfo, AccountProfileInfo, RippleModule],
   templateUrl: './account-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './account-view.scss'
 })
 export class AccountView {

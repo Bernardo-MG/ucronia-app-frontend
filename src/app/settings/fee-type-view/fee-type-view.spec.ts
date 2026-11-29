@@ -3,7 +3,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { FeeTypeService } from '../fee-type-service';
 import { Page } from '@bernardo-mg/request';
 import { FeeType } from '@ucronia/domain';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { of } from 'rxjs';
 import { FeeTypeView } from './fee-type-view';
 
@@ -11,13 +11,15 @@ describe('FeeTypeView', () => {
   let component: FeeTypeView;
   let fixture: ComponentFixture<FeeTypeView>;
 
-  const feeTypeServiceMock = jasmine.createSpyObj<FeeTypeService>(
-    'FeeTypeService',
-    ['getAll', 'create', 'update', 'delete']
-  );
+  const feeTypeServiceMock = {
+    getAll: vi.fn(
+    ).mockName("FeeTypeService.getAll"),
+    create: vi.fn().mockName("FeeTypeService.create"), update: vi.fn().mockName("FeeTypeService.update"), delete: vi.fn(
+  ).mockName("FeeTypeService.delete")
+};
 
   beforeEach(async () => {
-    feeTypeServiceMock.getAll.and.returnValue(
+    feeTypeServiceMock.getAll.mockReturnValue(
       of(new Page<FeeType>())
     );
 

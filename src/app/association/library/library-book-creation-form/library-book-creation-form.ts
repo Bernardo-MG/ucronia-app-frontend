@@ -1,16 +1,17 @@
-import { Component, inject, input, output, Input } from '@angular/core';
+import { Component, inject, input, output, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormStatus, isbnValidator } from '@bernardo-mg/form';
 import { FailureStore } from '@bernardo-mg/request';
 import { Language, Title } from '@ucronia/domain';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessageModule } from 'primeng/message';
-import { SelectModule } from 'primeng/select';
+import { InputTextModule } from '@openng/optimus-ui/inputtext';
+import { MessageModule } from '@openng/optimus-ui/message';
+import { SelectModule } from '@openng/optimus-ui/select';
 import { LibraryConfig } from '../library-config';
 
 @Component({
   selector: 'assoc-library-book-creation-form',
   imports: [ReactiveFormsModule, InputTextModule, MessageModule, SelectModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './library-book-creation-form.html'
 })
 export class LibraryBookCreationForm {

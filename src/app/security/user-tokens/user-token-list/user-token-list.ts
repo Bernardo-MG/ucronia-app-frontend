@@ -1,12 +1,12 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, input, output, ViewChild } from '@angular/core';
+import { Component, inject, input, output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { SortingEvent } from '@app/shared/request/sorting-event';
 import { UserToken } from '@bernardo-mg/authentication';
-import { ConfirmationService, MenuItem } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { Menu, MenuModule } from 'primeng/menu';
-import { TableModule, TablePageEvent } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
+import { ConfirmationService, MenuItem } from '@openng/optimus-ui/api';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { Menu, MenuModule } from '@openng/optimus-ui/menu';
+import { TableModule, TablePageEvent } from '@openng/optimus-ui/table';
+import { TagModule } from '@openng/optimus-ui/tag';
 
 type TokenStatus =
   | 'Vigente'
@@ -22,6 +22,7 @@ type TokenSeverity =
 @Component({
   selector: 'access-user-token-list',
   imports: [TableModule, ButtonModule, MenuModule, TagModule, DatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './user-token-list.html'
 })
 export class UserTokenList {

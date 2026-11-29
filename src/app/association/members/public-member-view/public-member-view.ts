@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, viewChild } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ContactMethodService } from '@app/settings/contact-method-service';
@@ -14,12 +14,12 @@ import { TextFilter } from '@bernardo-mg/ui';
 import { MemberCount, MemberCreation, MemberUpdate } from '@ucronia/api';
 import { UcroniaPermissions } from '@ucronia/auth';
 import { ContactMethod, FeeType, Key, KeyAssignment, Member, MemberStatus, PublicMember } from '@ucronia/domain';
-import { ConfirmationService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { DrawerModule } from 'primeng/drawer';
-import { MessageModule } from 'primeng/message';
-import { TabsModule } from 'primeng/tabs';
+import { ConfirmationService } from '@openng/optimus-ui/api';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { CardModule } from '@openng/optimus-ui/card';
+import { DrawerModule } from '@openng/optimus-ui/drawer';
+import { MessageModule } from '@openng/optimus-ui/message';
+import { TabsModule } from '@openng/optimus-ui/tabs';
 import { finalize, forkJoin, Observable, of, Subscription, switchMap, tap } from 'rxjs';
 import { MemberCreationForm } from '../member-creation-form/member-creation-form';
 import { MemberEditionForm } from '../member-edition-form/member-edition-form';
@@ -37,6 +37,7 @@ import { PublicMemberService } from '../public-member-service';
 @Component({
   selector: 'assoc-public-member-view',
   imports: [TextFilter, MemberCreationForm, MemberEditionForm, MemberInfo, MemberStatusSelector, PublicMemberList, MemberKeyAssignmentForm, MemberKeyForm, MemberKeyInfo, MemberKeyList, DrawerActions, DrawerFormActions, DrawerHeader, FormsModule, TabsModule, DrawerModule, ButtonModule, MessageModule, CardModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './public-member-view.html'
 })
 export class PublicMemberView implements OnInit {

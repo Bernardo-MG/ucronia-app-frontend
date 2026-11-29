@@ -1,15 +1,16 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '@bernardo-mg/authentication';
 import { UcroniaPermissions } from '@ucronia/auth';
-import { CardModule } from 'primeng/card';
-import { RippleModule } from 'primeng/ripple';
+import { CardModule } from '@openng/optimus-ui/card';
+import { RippleModule } from '@openng/optimus-ui/ripple';
 import { librarySettingsOptions } from '../library-settings-permissions';
 
 @Component({
   selector: 'assoc-library-settings-layout',
   imports: [RouterModule, CardModule, RippleModule],
   templateUrl: './library-settings-layout.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './library-settings-layout.scss'
 })
 export class LibrarySettingsLayout {

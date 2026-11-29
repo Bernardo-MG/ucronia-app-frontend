@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, viewChild } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DetailRequest } from '@app/shared/request/detail-request';
 import { SortingEvent } from '@app/shared/request/sorting-event';
@@ -8,9 +8,9 @@ import { DrawerHeader } from '@app/shared/ui/drawer-header/drawer-header';
 import { AuthService, ResourcePermission, Role } from '@bernardo-mg/authentication';
 import { FailureResponse, FailureStore, Page, Sorting, SortingDirection, SortingProperty } from '@bernardo-mg/request';
 import { SecurityPermissions } from '@bernardo-mg/security';
-import { ConfirmationService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { Drawer, DrawerModule } from 'primeng/drawer';
+import { ConfirmationService } from '@openng/optimus-ui/api';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { Drawer, DrawerModule } from '@openng/optimus-ui/drawer';
 import { finalize, Observable, Subscription } from 'rxjs';
 import { RoleChangePermission } from '../role-change-permission/role-change-permission';
 import { RoleForm } from '../role-form/role-form';
@@ -21,6 +21,7 @@ import { RoleService } from '../role-service';
 @Component({
   selector: 'access-role-view',
   imports: [DrawerHeader, DrawerFormActions, DrawerActions, ButtonModule, DrawerModule, RoleForm, RoleInfo, RoleChangePermission, RoleList],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './role-view.html'
 })
 export class RoleView implements OnInit {
@@ -221,7 +222,7 @@ export class RoleView implements OnInit {
 
   private finishLoading(): void {
     this.loading = false;
-    // Async mode changes must refresh PrimeNG's OnPush header/footer outlets.
+    // Async mode changes must refresh Optimus UI's OnPush header/footer outlets.
     this.drawer()?.cd.markForCheck();
   }
 

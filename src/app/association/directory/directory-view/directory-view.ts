@@ -1,5 +1,5 @@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ContactMethodService } from '@app/settings/contact-method-service';
 import { FeeTypeService } from '@app/settings/fee-type-service';
 import { MemberStatusSelector } from '@app/shared/member/member-status-selector/member-status-selector';
@@ -13,11 +13,11 @@ import { FailureResponse, FailureStore, Page, Sorting, SortingDirection, Sorting
 import { TextFilter } from '@bernardo-mg/ui';
 import { UcroniaPermissions } from '@ucronia/auth';
 import { ContactMethod, FeeType, MemberStatus } from '@ucronia/domain';
-import { ConfirmationService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { DrawerModule } from 'primeng/drawer';
-import { SkeletonModule } from 'primeng/skeleton';
+import { ConfirmationService } from '@openng/optimus-ui/api';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { CardModule } from '@openng/optimus-ui/card';
+import { DrawerModule } from '@openng/optimus-ui/drawer';
+import { SkeletonModule } from '@openng/optimus-ui/skeleton';
 import { finalize, forkJoin, Observable, Subscription } from 'rxjs';
 import { DirectoryService } from '../directory-service';
 import { DirectorySummaryService } from '../directory-summary-service';
@@ -37,6 +37,7 @@ import { SponsorList } from '../sponsor-list/sponsor-list';
 @Component({
   selector: 'assoc-directory-view',
   imports: [DrawerHeader, DrawerFormActions, DrawerActions, ButtonModule, DrawerModule, CardModule, SkeletonModule, TextFilter, ProfileCreationForm, ProfileEditionForm, ProfileInfo, MembershipEvolutionChartView, ProfileList, MemberProfileList, SponsorList, GuestList, ProfileStatusSelector, MemberStatusSelector],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './directory-view.html'
 })
 export class DirectoryView implements OnInit {

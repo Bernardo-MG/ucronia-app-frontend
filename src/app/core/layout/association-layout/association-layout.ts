@@ -1,14 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { librarySettingsPermissions } from '@app/association/library/settings/library-settings-permissions';
 import { AuthService } from '@bernardo-mg/authentication';
 import { UcroniaPermissions } from '@ucronia/auth';
-import { ConfirmationService, MenuItem } from 'primeng/api';
-import { ConfirmPopupModule } from 'primeng/confirmpopup';
-import { DrawerModule } from 'primeng/drawer';
-import { RippleModule } from 'primeng/ripple';
-import { ToastModule } from 'primeng/toast';
+import { ConfirmationService, MenuItem } from '@openng/optimus-ui/api';
+import { ConfirmPopupModule } from '@openng/optimus-ui/confirmpopup';
+import { DrawerModule } from '@openng/optimus-ui/drawer';
+import { RippleModule } from '@openng/optimus-ui/ripple';
+import { ToastModule } from '@openng/optimus-ui/toast';
 import { Navbar } from '../navbar/navbar';
 
 @Component({
@@ -16,6 +16,7 @@ import { Navbar } from '../navbar/navbar';
   imports: [RouterModule, ToastModule, DrawerModule, RippleModule, ConfirmPopupModule, Navbar],
   templateUrl: './association-layout.html',
   styleUrl: './association-layout.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [ConfirmationService]
 })
 export class AssociationLayout {

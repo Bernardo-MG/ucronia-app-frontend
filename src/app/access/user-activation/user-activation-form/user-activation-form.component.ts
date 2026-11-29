@@ -1,10 +1,10 @@
-import { Component, inject, input, output, Input } from '@angular/core';
+import { Component, inject, input, output, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { confirmPasswordValidator, FormStatus } from '@bernardo-mg/form';
 import { FailureStore } from '@bernardo-mg/request';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessageModule } from 'primeng/message';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { InputTextModule } from '@openng/optimus-ui/inputtext';
+import { MessageModule } from '@openng/optimus-ui/message';
 
 /**
  * User activation form component. Dumb component for just handling the form.
@@ -12,6 +12,7 @@ import { MessageModule } from 'primeng/message';
 @Component({
   selector: 'access-user-activation-form',
   imports: [FormsModule, ReactiveFormsModule, InputTextModule, MessageModule, ButtonModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './user-activation-form.component.html'
 })
 export class UserActivationForm {

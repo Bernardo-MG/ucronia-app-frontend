@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { Page } from '@bernardo-mg/request';
 import { Author } from '@ucronia/domain';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmationService } from '@openng/optimus-ui/api';
 import { of } from 'rxjs';
 import { AuthorService } from '../author-service';
 import { LibraryAuthorListView } from './library-author-list-view';
@@ -11,14 +11,16 @@ describe('LibraryAuthorListView', () => {
   let component: LibraryAuthorListView;
   let fixture: ComponentFixture<LibraryAuthorListView>;
 
-  const authorCrudServiceMock = jasmine.createSpyObj<AuthorService>(
-    'AuthorCrudService',
-    ['getAll', 'create', 'update', 'delete']
-  );
+  const authorCrudServiceMock = {
+    getAll: vi.fn(
+    ).mockName("AuthorCrudService.getAll"),
+    create: vi.fn().mockName("AuthorCrudService.create"), update: vi.fn().mockName("AuthorCrudService.update"), delete: vi.fn(
+  ).mockName("AuthorCrudService.delete")
+};
 
   beforeEach(async () => {
 
-    authorCrudServiceMock.getAll.and.returnValue(
+    authorCrudServiceMock.getAll.mockReturnValue(
       of(new Page<Author>())
     );
 

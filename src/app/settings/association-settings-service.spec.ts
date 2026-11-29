@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { UcroniaClient } from '@ucronia/api';
-import { MessageService } from 'primeng/api';
+import { MessageService } from '@openng/optimus-ui/api';
 import { of } from 'rxjs';
 import { AssociationSettingsService } from './association-settings-service';
 
@@ -9,8 +9,8 @@ describe('AssociationSettingsService', () => {
 
   const ucroniaClientMock = {
     setting: {
-      get: jasmine.createSpy().and.returnValue(of({})),
-      update: jasmine.createSpy().and.returnValue(of({}))
+      get: vi.fn().mockReturnValue(of({})),
+      update: vi.fn().mockReturnValue(of({}))
     }
   };
 

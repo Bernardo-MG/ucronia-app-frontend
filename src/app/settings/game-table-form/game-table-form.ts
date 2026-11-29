@@ -1,15 +1,16 @@
-import { Component, inject, Input, input, output } from '@angular/core';
+import { Component, inject, Input, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormStatus } from '@bernardo-mg/form';
 import { FailureStore } from '@bernardo-mg/request';
 import { GameTable } from '@ucronia/domain';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessageModule } from 'primeng/message';
-import { TextareaModule } from 'primeng/textarea';
+import { InputTextModule } from '@openng/optimus-ui/inputtext';
+import { MessageModule } from '@openng/optimus-ui/message';
+import { TextareaModule } from '@openng/optimus-ui/textarea';
 
 @Component({
   selector: 'assoc-game-table-form',
   imports: [ReactiveFormsModule, InputTextModule, MessageModule, TextareaModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './game-table-form.html'
 })
 export class GameTableForm {

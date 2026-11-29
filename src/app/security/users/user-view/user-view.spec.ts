@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { SecurityClient } from '@bernardo-mg/security';
 import { UcroniaClient } from '@ucronia/api';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { of } from 'rxjs';
 import { UserService } from '../user-service';
 import { UserView } from './user-view';
@@ -13,11 +13,11 @@ describe('UserView', () => {
 
   const securityClientMock = {
     user: {
-      create: jasmine.createSpy().and.returnValue(of({})),
-      update: jasmine.createSpy().and.returnValue(of({})),
-      get: jasmine.createSpy().and.returnValue(of({})),
-      delete: jasmine.createSpy().and.returnValue(of({})),
-      page: jasmine.createSpy().and.returnValue(of({
+      create: vi.fn().mockReturnValue(of({})),
+      update: vi.fn().mockReturnValue(of({})),
+      get: vi.fn().mockReturnValue(of({})),
+      delete: vi.fn().mockReturnValue(of({})),
+      page: vi.fn().mockReturnValue(of({
         content: [],
         page: 0,
         size: 10,
@@ -29,7 +29,7 @@ describe('UserView', () => {
 
   const ucroniaClientMock = {
     member: {
-      page: jasmine.createSpy().and.returnValue(of({
+      page: vi.fn().mockReturnValue(of({
         content: [],
         page: 0,
         size: 10,

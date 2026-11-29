@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { Page } from '@bernardo-mg/request';
 import { GameSystem } from '@ucronia/domain';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmationService } from '@openng/optimus-ui/api';
 import { of } from 'rxjs';
 import { GameSystemService } from '../game-system-service';
 import { LibraryGameSystemListView } from './library-game-system-list-view';
@@ -11,14 +11,16 @@ describe('LibraryGameSystemListView', () => {
   let component: LibraryGameSystemListView;
   let fixture: ComponentFixture<LibraryGameSystemListView>;
 
-  const gameSystemCrudServiceMock = jasmine.createSpyObj<GameSystemService>(
-    'GameSystemCrudService',
-    ['getAll', 'create', 'update', 'delete']
-  );
+  const gameSystemCrudServiceMock = {
+    getAll: vi.fn(
+    ).mockName("GameSystemCrudService.getAll"),
+    create: vi.fn().mockName("GameSystemCrudService.create"), update: vi.fn().mockName("GameSystemCrudService.update"), delete: vi.fn(
+  ).mockName("GameSystemCrudService.delete")
+};
 
   beforeEach(async () => {
 
-    gameSystemCrudServiceMock.getAll.and.returnValue(
+    gameSystemCrudServiceMock.getAll.mockReturnValue(
       of(new Page<GameSystem>())
     );
 

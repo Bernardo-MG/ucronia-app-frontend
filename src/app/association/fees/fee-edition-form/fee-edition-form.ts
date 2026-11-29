@@ -1,17 +1,18 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, Input, inject, input, output } from '@angular/core';
+import { Component, Input, inject, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormStatus } from '@bernardo-mg/form';
 import { FailureStore } from '@bernardo-mg/request';
 import { Fee } from '@ucronia/domain';
-import { DatePickerModule } from 'primeng/datepicker';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
-import { MessageModule } from 'primeng/message';
+import { DatePickerModule } from '@openng/optimus-ui/datepicker';
+import { InputGroupModule } from '@openng/optimus-ui/inputgroup';
+import { InputGroupAddonModule } from '@openng/optimus-ui/inputgroupaddon';
+import { MessageModule } from '@openng/optimus-ui/message';
 
 @Component({
   selector: 'assoc-fee-edition-form',
   imports: [CurrencyPipe, DatePipe, ReactiveFormsModule, DatePickerModule, MessageModule, InputGroupModule, InputGroupAddonModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './fee-edition-form.html'
 })
 export class FeeEditionForm {

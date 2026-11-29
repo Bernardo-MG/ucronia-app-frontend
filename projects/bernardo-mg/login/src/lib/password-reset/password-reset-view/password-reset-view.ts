@@ -1,9 +1,9 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { FailureResponse, FailureStore } from '@bernardo-mg/request';
-import { BlockUIModule } from 'primeng/blockui';
-import { CardModule } from 'primeng/card';
+import { BlockUIModule } from '@openng/optimus-ui/blockui';
+import { CardModule } from '@openng/optimus-ui/card';
 import { catchError, distinctUntilChanged, EMPTY, finalize, map, Subject, switchMap, takeUntil, tap } from 'rxjs';
 import { PasswordResetForm } from '../password-reset-form/password-reset-form';
 import { PasswordResetService } from '../password-reset-service';
@@ -15,6 +15,7 @@ import { PasswordResetService } from '../password-reset-service';
  */
 @Component({
   imports: [CardModule, BlockUIModule, PasswordResetForm],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './password-reset-view.html'
 })
 export class PasswordResetView {

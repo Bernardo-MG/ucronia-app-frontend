@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { SortingEvent } from '@app/shared/request/sorting-event';
@@ -10,11 +10,11 @@ import { FailureResponse, FailureStore, Page, Sorting, SortingDirection, Sorting
 import { TextFilter } from '@bernardo-mg/ui';
 import { UcroniaPermissions } from '@ucronia/auth';
 import { Activity } from '@ucronia/domain';
-import { ConfirmationService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { DrawerModule } from 'primeng/drawer';
-import { SelectButtonModule } from 'primeng/selectbutton';
+import { ConfirmationService } from '@openng/optimus-ui/api';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { CardModule } from '@openng/optimus-ui/card';
+import { DrawerModule } from '@openng/optimus-ui/drawer';
+import { SelectButtonModule } from '@openng/optimus-ui/selectbutton';
 import { finalize, Observable, Subscription } from 'rxjs';
 import { ActivityForm, ActivityImageOption } from '../activity-form/activity-form';
 import { ActivityInfo } from '../activity-info/activity-info';
@@ -24,6 +24,7 @@ import { ImageService } from '../../images/image-service';
 
 @Component({
   imports: [TextFilter, DrawerHeader, DrawerFormActions, DrawerActions, FormsModule, ButtonModule, CardModule, DrawerModule, SelectButtonModule, ActivityList, ActivityInfo, ActivityForm],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './activity-view.html'
 })
 export class ActivityView implements OnInit {

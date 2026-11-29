@@ -1,12 +1,13 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { SortingEvent } from '@app/shared/request/sorting-event';
-import { ButtonModule } from 'primeng/button';
-import { TableModule, TablePageEvent } from 'primeng/table';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { TableModule, TablePageEvent } from '@openng/optimus-ui/table';
 import { FullProfile } from '../model/full-profile';
 
 @Component({
   selector: 'assoc-sponsor-list',
   imports: [ButtonModule, TableModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './sponsor-list.html'
 })
 export class SponsorList {

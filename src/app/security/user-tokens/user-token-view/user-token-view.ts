@@ -1,5 +1,5 @@
 import { DrawerHeader } from '@app/shared/ui/drawer-header/drawer-header';
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UserTokenService } from '@app/security/user-tokens/user-token-service';
 import { SortingEvent } from '@app/shared/request/sorting-event';
@@ -8,8 +8,8 @@ import { DrawerFormActions } from '@app/shared/ui/drawer-form-actions/drawer-for
 import { AuthService, UserToken } from '@bernardo-mg/authentication';
 import { FailureResponse, FailureStore, Page, Sorting, SortingDirection, SortingProperty } from '@bernardo-mg/request';
 import { SecurityPermissions } from '@bernardo-mg/security';
-import { ButtonModule } from 'primeng/button';
-import { DrawerModule } from 'primeng/drawer';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { DrawerModule } from '@openng/optimus-ui/drawer';
 import { finalize, Observable, Subscription } from 'rxjs';
 import { UserTokenExtendForm } from '../user-token-extend-form/user-token-extend-form';
 import { UserTokenInfo } from '../user-token-info/user-token-info';
@@ -18,6 +18,7 @@ import { UserTokenList } from '../user-token-list/user-token-list';
 @Component({
   selector: 'access-user-token-view',
   imports: [DrawerHeader, DrawerFormActions, DrawerActions, DrawerModule, ButtonModule, UserTokenInfo, UserTokenExtendForm, UserTokenList],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './user-token-view.html'
 })
 export class UserTokenView implements OnInit {

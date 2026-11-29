@@ -1,5 +1,5 @@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DetailRequest } from '@app/shared/request/detail-request';
 import { SortingEvent } from '@app/shared/request/sorting-event';
@@ -10,10 +10,10 @@ import { AuthService } from '@bernardo-mg/authentication';
 import { FailureResponse, FailureStore, Page, Sorting, SortingDirection, SortingProperty } from '@bernardo-mg/request';
 import { UcroniaPermissions } from '@ucronia/auth';
 import { Asset, AssetFolder } from '@ucronia/domain';
-import { ConfirmationService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { DrawerModule } from 'primeng/drawer';
-import { InputTextModule } from 'primeng/inputtext';
+import { ConfirmationService } from '@openng/optimus-ui/api';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { DrawerModule } from '@openng/optimus-ui/drawer';
+import { InputTextModule } from '@openng/optimus-ui/inputtext';
 import { finalize, Observable, of, Subscription, switchMap } from 'rxjs';
 import { downloadFile } from '../file-download';
 import { FileForm, FileFormData } from '../file-form/file-form';
@@ -24,6 +24,7 @@ import { FileService } from '../file-service';
 @Component({
   selector: 'assoc-file-view',
   imports: [DrawerHeader, DrawerFormActions, DrawerActions, ButtonModule, DrawerModule, FormsModule, FileForm, FileInfo, FileList, InputTextModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './file-view.html'
 })
 export class FileView implements OnInit {
